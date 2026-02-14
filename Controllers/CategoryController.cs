@@ -25,6 +25,7 @@ public class CategoryController(ICategoryService category): ControllerBase
          return await  category.AddAsync(categoryDto);
     }
       [Authorize(Roles = "Admin")]
+      [Authorize(Policy = "SendEmailPolicy")]
     [HttpPut]
       public async Task<Response<string>> UpdateAsync(int id, CategoryDto categoryDto)
     {

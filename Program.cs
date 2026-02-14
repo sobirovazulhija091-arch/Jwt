@@ -96,6 +96,7 @@ builder.Services.AddSwaggerGen(options =>
 var app = builder.Build();
 builder.Services.AddScoped<IProductService,ProductService>();
 builder.Services.AddScoped<ICategoryService,CategoryService>();
+builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 try
 {
     await using var scope = app.Services.CreateAsyncScope();

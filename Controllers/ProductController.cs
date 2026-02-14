@@ -26,6 +26,7 @@ public class ProductController(IProductService service):ControllerBase
           return await product.AddAsync(productDto);
     }
      [Authorize(Roles = "Admin")]
+       [Authorize(Policy = "SendEmailPolicy")]
     [HttpPut]
    public  async  Task<Response<string>> UpdateAsync(int id, ProductDto productDto)
     {
