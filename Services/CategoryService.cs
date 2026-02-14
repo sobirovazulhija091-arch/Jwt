@@ -31,14 +31,14 @@ public class CategoryService(ApplicationDbContext dbContext):ICategoryService
     }
     public async Task<Response<CategoryDto>> GetByIdAsync(int id)
     {
-        var category = context.Categories.FindAsync(id);
+        var category = await context.Categories.FindAsync(id);
        return new Response<CategoryDto>(HttpStatusCode.OK,"ok"); 
     }
 
     public async Task<Response<string>> UpdateAsync(int id, CategoryDto categoryDto)
     {
-        var a = context.Categories.FindAsync(id);
-        a.Result.Name=categoryDto.Name;
+        var category = await context.Categories.FindAsync(id);
+        category.Name=categoryDto.Name;
         context.SaveChanges();
         return new  Response<string>(HttpStatusCode.OK,"Updated successfully");
     }

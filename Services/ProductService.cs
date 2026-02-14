@@ -28,22 +28,22 @@ public class ProductService(ApplicationDbContext dbContext):IProductService
 
     public async Task<Response<List<ProductDto>>> GetAllAsync()
     {
-        var products =  context.Products.ToList();
+        var products =   context.Products.ToList();
         return new Response<List<ProductDto>>(HttpStatusCode.OK,"ok");
     }
 
     public async Task<Response<ProductDto>> GetByIdAsync(int id)
     {
-       var product = context.Products.FindAsync(id);
+       var product = await context.Products.FindAsync(id);
         return new Response<ProductDto>(HttpStatusCode.OK,"Founded");
     }
 
     public async Task<Response<string>> UpdateAsync(int id, ProductDto productDto)
     {
-        var a = context.Products.FindAsync(id);
-        a.Result.Name=productDto.Name;
-        a.Result.Price=productDto.Price;
-        a.Result.CategoryId=productDto.CategoryId;
+        var product = await context.Products.FindAsync(id);
+        product.Name=productDto.Name;
+        product.Price=productDto.Price;
+        product.CategoryId=productDto.CategoryId;
         context.SaveChanges();
         return new  Response<string>(HttpStatusCode.OK,"Updated successfully");
     }
